@@ -28,7 +28,7 @@
         <tr>
             <td><strong>{{ $flight->number }}</strong><small>{{ $flight->is_international ? 'Международный' : 'Внутренний' }}</small></td>
             <td>{{ $flight->airport->city }} · {{ $flight->airport->code }}</td>
-            <td>{{ $flight->departure_at->format('d.m.Y H:i') }}</td>
+            <td>{{ $flight->departure_at->format('d.m.Y H:i') }}<small>В экипаже — {{ $flight->crewMembers->count() }}</small></td>
             <td>{{ $flight->seats }}</td>
             <td>{{ number_format($flight->ticket_price, 2, ',', ' ') }} ₸</td>
             <td><div class="actions">

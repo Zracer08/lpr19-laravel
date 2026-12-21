@@ -27,4 +27,9 @@ class Flight extends Model
     {
         return $this->belongsTo(Airport::class);
     }
+
+    public function crewMembers(): \Illuminate\Database\Eloquent\Relations\BelongsToMany
+    {
+        return $this->belongsToMany(CrewMember::class);
+    }
 }

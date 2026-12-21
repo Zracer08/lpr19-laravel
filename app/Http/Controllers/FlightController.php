@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\FlightRequest;
 use App\Models\Airport;
+use App\Models\CrewMember;
+use Illuminate\Support\Facades\DB;
 use App\Models\Flight;
 use Illuminate\Http\Request;
 
@@ -11,7 +13,7 @@ class FlightController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Flight::with('airport');
+        $query = Flight::with(['airport', 'crewMembers']);
         if ($request->filled('q')) {
             $query->where('number', 'like', '%'.$request->string('q')->trim().'%');
         }
@@ -41,20 +43,32 @@ class FlightController extends Controller
     {
         return view('flights.form', [
             'flight' => $flight,
+            'members' => CrewMember::orderBy('name')->get(),
             'airports' => Airport::orderBy('city')->get(),
         ]);
     }
 
+    private function saveFlight(FlightRequest $request, Flight $flight): Flight
+    {
+        return DB::transaction(function () use ($request, $flight) {
+            $flight->fill($request->safe()->except('crew'));
+            $flight->save();
+            $flight->crewMembers()->sync($request->validated('crew', []));
+
+            return $flight;
+        });
+    }
+
     public function store(FlightRequest $request)
     {
-        $flight = Flight::create($request->validated());
+        $flight = $this->saveFlight($request, new Flight());
 
         return to_route('flights.index')->with('status', "Рейс {$flight->number} добавлен.");
     }
 
     public function update(FlightRequest $request, Flight $flight)
     {
-        $flight->update($request->validated());
+        $this->saveFlight($request, $flight);
 
         return to_route('flights.index')->with('status', "Рейс {$flight->number} изменён.");
     }

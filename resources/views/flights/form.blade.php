@@ -42,6 +42,17 @@
         <textarea name="description">{{ old('description', $flight->description) }}</textarea>
         @error('description')<span class="error">{{ $message }}</span>@enderror
     </label>
+    <fieldset class="wide">
+        <legend>Экипаж</legend>
+        @php($selected = session()->hasOldInput() ? (array) old('crew', []) : $flight->crewMembers->modelKeys())
+        <div class="actions">
+            @foreach($members as $member)
+                <label><input type="checkbox" name="crew[]" value="{{ $member->id }}" @checked(in_array($member->id, $selected))> {{ $member->name }}</label>
+            @endforeach
+        </div>
+        @error('crew')<span class="error">{{ $message }}</span>@enderror
+        @error('crew.*')<span class="error">{{ $message }}</span>@enderror
+    </fieldset>
     <div class="wide actions"><button>Сохранить</button><a href="/flights">Отмена</a></div>
 </form>
 @endsection

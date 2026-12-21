@@ -31,6 +31,8 @@ class FlightRequest extends FormRequest
             'seats' => ['bail', 'required', 'integer', 'between:1,853'],
             'description' => ['nullable', 'string', 'max:2000'],
             'is_international' => ['boolean'],
+            'crew' => ['array'],
+            'crew.*' => ['bail', 'integer', 'distinct', 'exists:crew_members,id'],
         ];
     }
 
@@ -47,6 +49,9 @@ class FlightRequest extends FormRequest
     {
         return [
             'required' => 'Заполните поле «:attribute».',
+            'crew.array' => 'Выберите экипаж из списка.',
+            'crew.*.distinct' => 'Участник указан повторно.',
+            'crew.*.exists' => 'Участник экипажа не найден.',
             'string' => 'Введите текст.',
             'integer' => 'Введите целое число.',
             'numeric' => 'Введите число.',
