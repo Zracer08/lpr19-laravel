@@ -7,7 +7,7 @@ use App\Models\Flight;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
-class ExampleTest extends TestCase
+class FlightTest extends TestCase
 {
     use RefreshDatabase;
 
