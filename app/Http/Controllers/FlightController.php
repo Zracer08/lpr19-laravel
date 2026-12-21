@@ -58,4 +58,11 @@ class FlightController extends Controller
 
         return to_route('flights.index')->with('status', "Рейс {$flight->number} изменён.");
     }
+
+    public function destroy(Flight $flight)
+    {
+        $flight->delete();
+
+        return to_route('flights.index')->with('status', "Рейс {$flight->number} удалён.");
+    }
 }
