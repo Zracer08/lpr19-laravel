@@ -1,0 +1,63 @@
+
+  MariaDB .................................................................................................... 11.4.10  
+  Connection ................................................................................................... mysql  
+  Database .............................................................................................. lpr_temirbek  
+  Host ..................................................................................................... 127.0.0.1  
+  Port .......................................................................................................... 3319  
+  Username ...................................................................................................... root  
+  URL ................................................................................................................  
+  Open Connections ...................................................................................................  
+  Tables ........................................................................................................... 9  
+  Total Size ............................................................................................... 256.00 KB  
+
+  Schema / Table ................................................................................................ Size  
+  lpr_temirbek / cache ...................................................................................... 32.00 KB  
+  lpr_temirbek / cache_locks ................................................................................ 32.00 KB  
+  lpr_temirbek / failed_jobs ................................................................................ 32.00 KB  
+  lpr_temirbek / jobs ....................................................................................... 32.00 KB  
+  lpr_temirbek / job_batches ................................................................................ 16.00 KB  
+  lpr_temirbek / migrations ................................................................................. 16.00 KB  
+  lpr_temirbek / password_reset_tokens ...................................................................... 16.00 KB  
+  lpr_temirbek / sessions ................................................................................... 48.00 KB  
+  lpr_temirbek / users ...................................................................................... 32.00 KB  
+
+*************************** 1. row ***************************
+       Table: flights
+Create Table: CREATE TABLE `flights` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `airport_id` bigint(20) unsigned NOT NULL,
+  `number` varchar(10) NOT NULL,
+  `departure_at` datetime NOT NULL,
+  `seats` int(11) NOT NULL,
+  `ticket_price` decimal(10,2) NOT NULL,
+  `is_international` tinyint(1) NOT NULL DEFAULT 0,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `flights_number_unique` (`number`),
+  KEY `flights_airport_id_foreign` (`airport_id`),
+  CONSTRAINT `flights_airport_id_foreign` FOREIGN KEY (`airport_id`) REFERENCES `airports` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+30 // vendor\psy\psysh\src\ExecutionClosure.php(41) : eval()'d code:1
+array:3 [
+  "CIT" => 10
+  "ALA" => 10
+  "GUW" => 10
+] // vendor\psy\psysh\src\ExecutionClosure.php(41) : eval()'d code:1
+"SQLSTATE[23000]: Integrity constraint violation: 1451 Cannot delete or update a parent row: a foreign key constraint fails (`lpr_temirbek`.`flights`, CONSTRAINT `flights_airport_id_foreign` FOREIGN KEY (`airport_id`) REFERENCES `airports` (`id`)) (Connection: mysql, Host: 127.0.0.1, Port: 3319, Database: lpr_temirbek, SQL: delete from `airports` where `id` = 1)" // vendor\psy\psysh\src\ExecutionClosure.php(41) : eval()'d code:5
+30 // vendor\psy\psysh\src\ExecutionClosure.php(41) : eval()'d code:7
+"SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry 'DV4195' for key 'flights_number_unique' (Connection: mysql, Host: 127.0.0.1, Port: 3319, Database: lpr_temirbek, SQL: insert into `flights` (`airport_id`, `number`, `description`, `departure_at`, `seats`, `ticket_price`, `is_international`, `updated_at`, `created_at`) values (1, DV4195, Только ручная кладь, 2027-01-12 18:20:00, 220, 153676.58, 0, 2026-12-21 05:27:01, 2026-12-21 05:27:01))" // vendor\psy\psysh\src\ExecutionClosure.php(41) : eval()'d code:11
+7 // vendor\psy\psysh\src\ExecutionClosure.php(41) : eval()'d code:5
+3 // vendor\psy\psysh\src\ExecutionClosure.php(41) : eval()'d code:10
+
+   PASS  Tests\Feature\FlightTest
+  ✓ flight crud                                                                                                  0.20s  
+  ✓ invalid input                                                                                                0.01s  
+
+   PASS  Tests\Feature\TimetableTest
+  ✓ filters pagination and airport restriction                                                                   0.03s  
+  ✓ crew can be replaced and cleared                                                                             0.03s  
+
+  Tests:    4 passed (32 assertions)
+  Duration: 0.34s
+

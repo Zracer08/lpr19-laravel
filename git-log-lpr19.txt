@@ -1,0 +1,157 @@
+commit 69b2c88d79f67ccfb56372e38d603ade1c1797bb
+Author: Темирбек Ахат <219256069+Zracer08@users.noreply.github.com>
+Date:   2026-12-21 10:33:13 +0500
+
+    ЛПР19 п.6: результаты проверки, тесты и конфигурация
+
+ .env.example                                      |   8 +++-
+ README.md                                         |  21 +++++++++++
+ config/lab.php                                    |   8 +++-
+ docs/airports.png                                 | Bin 0 -> 22477 bytes
+ docs/created.png                                  | Bin 0 -> 61353 bytes
+ docs/deleted.png                                  | Bin 0 -> 60865 bytes
+ docs/invalid.png                                  | Bin 0 -> 40054 bytes
+ docs/list.png                                     | Bin 0 -> 59001 bytes
+ docs/updated.png                                  | Bin 0 -> 60828 bytes
+ tests/Feature/{ExampleTest.php => FlightTest.php} |   2 +-
+ tests/Feature/TimetableTest.php                   |  43 ++++++++++++++++++++++
+ tests/Unit/ExampleTest.php                        |  14 -------
+ 12 files changed, 78 insertions(+), 18 deletions(-)
+
+commit 924581aa04aedf0f228d85e01679716474c2bab0
+Author: Темирбек Ахат <219256069+Zracer08@users.noreply.github.com>
+Date:   2026-12-21 10:27:14 +0500
+
+    ЛПР19 п.6: экипажи рейсов и удаление аэропортов с проверкой связей
+
+ app/Http/Controllers/AirportController.php         | 31 ++++++++++++++++++++++
+ app/Http/Controllers/FlightController.php          | 20 +++++++++++---
+ app/Http/Requests/FlightRequest.php                |  5 ++++
+ app/Models/CrewMember.php                          | 16 +++++++++++
+ app/Models/Flight.php                              |  5 ++++
+ .../2026_12_21_000004_create_crew_tables.php       | 29 ++++++++++++++++++++
+ database/seeders/DatabaseSeeder.php                |  8 +++++-
+ resources/views/airports/index.blade.php           | 28 +++++++++++++++++++
+ resources/views/flights/form.blade.php             | 11 ++++++++
+ resources/views/flights/index.blade.php            |  2 +-
+ routes/web.php                                     |  2 ++
+ 11 files changed, 152 insertions(+), 5 deletions(-)
+
+commit fa73281905413517666227dd2cf1bef7a7ca6135
+Author: Темирбек Ахат <219256069+Zracer08@users.noreply.github.com>
+Date:   2026-12-21 10:26:10 +0500
+
+    ЛПР19 п.6: удаление и тестирование CRUD
+
+ app/Http/Controllers/FlightController.php |  7 +++++++
+ tests/Feature/ExampleTest.php             | 33 ++++++++++++++++++++++++++++---
+ 2 files changed, 37 insertions(+), 3 deletions(-)
+
+commit ed6a0708355950104119e74d1d9c97b19886a8a9
+Author: Темирбек Ахат <219256069+Zracer08@users.noreply.github.com>
+Date:   2026-12-21 10:25:53 +0500
+
+    ЛПР19 п.5: форма и проверка полей рейса
+
+ app/Http/Controllers/FlightController.php | 33 ++++++++++++++++
+ app/Http/Requests/FlightRequest.php       | 65 +++++++++++++++++++++++++++++++
+ resources/views/flights/form.blade.php    | 47 ++++++++++++++++++++++
+ 3 files changed, 145 insertions(+)
+
+commit 12390baa819cdd56e4dbc443b1ef4103573ca173
+Author: Темирбек Ахат <219256069+Zracer08@users.noreply.github.com>
+Date:   2026-12-21 10:25:16 +0500
+
+    ЛПР19 п.4: список рейсов, фильтры, поиск и пагинация
+
+ app/Http/Controllers/FlightController.php | 28 +++++++++++++++++
+ app/Providers/AppServiceProvider.php      |  9 ++----
+ public/style.css                          | 33 ++++++++++++++++++++
+ resources/views/flights/index.blade.php   | 50 +++++++++++++++++++++++++++++++
+ resources/views/layouts/app.blade.php     | 17 +++++++++++
+ routes/web.php                            |  2 ++
+ 6 files changed, 132 insertions(+), 7 deletions(-)
+
+commit 6bd2853d7e76a4bb48b0de5749a352fa7f4cffee
+Author: Темирбек Ахат <219256069+Zracer08@users.noreply.github.com>
+Date:   2026-12-21 10:24:33 +0500
+
+    ЛПР19 п.3: изменение таблицы, фабрики и сидер
+
+ app/Models/Flight.php                              |  2 +-
+ database/factories/AirportFactory.php              | 17 +++++++++++++++
+ database/factories/FlightFactory.php               | 22 ++++++++++++++++++++
+ .../2026_12_21_000003_change_flights_table.php     | 24 ++++++++++++++++++++++
+ database/seeders/DatabaseSeeder.php                | 14 ++++++-------
+ 5 files changed, 70 insertions(+), 9 deletions(-)
+
+commit 5e156f09fd7115cd8491222cde211c3d47e8a57e
+Author: Темирбек Ахат <219256069+Zracer08@users.noreply.github.com>
+Date:   2026-12-21 10:24:14 +0500
+
+    ЛПР19 п.2: миграции и модели аэропортов и рейсов
+
+ app/Models/Airport.php                             | 19 ++++++++++++++
+ app/Models/Flight.php                              | 30 ++++++++++++++++++++++
+ .../2026_12_21_000001_create_airports_table.php    | 23 +++++++++++++++++
+ .../2026_12_21_000002_create_flights_table.php     | 27 +++++++++++++++++++
+ 4 files changed, 99 insertions(+)
+
+commit 7e9f9d01920e6419daa56e54c3a0ab79bb134f6e
+Author: Темирбек Ахат <219256069+Zracer08@users.noreply.github.com>
+Date:   2026-12-21 10:23:56 +0500
+
+    ЛПР19 п.1: подключение MySQL и настройки проекта
+
+ .editorconfig                                      |   18 +
+ .env.example                                       |   18 +
+ .gitattributes                                     |   11 +
+ .gitignore                                         |   24 +
+ README.md                                          |    1 +
+ app/Http/Controllers/Controller.php                |    8 +
+ app/Models/User.php                                |   33 +
+ app/Providers/AppServiceProvider.php               |   19 +
+ artisan                                            |   15 +
+ bootstrap/app.php                                  |   18 +
+ bootstrap/cache/.gitignore                         |    2 +
+ bootstrap/providers.php                            |    7 +
+ composer.json                                      |   86 +
+ composer.lock                                      | 8589 ++++++++++++++++++++
+ config/app.php                                     |   36 +
+ config/auth.php                                    |   38 +
+ config/cache.php                                   |   80 +
+ config/database.php                                |  138 +
+ config/filesystems.php                             |   45 +
+ config/lab.php                                     |    3 +
+ config/logging.php                                 |   96 +
+ config/mail.php                                    |   73 +
+ config/queue.php                                   |   80 +
+ config/services.php                                |   26 +
+ config/session.php                                 |   42 +
+ database/.gitignore                                |    1 +
+ database/factories/UserFactory.php                 |   32 +
+ .../0001_01_01_000000_create_users_table.php       |   44 +
+ .../0001_01_01_000001_create_cache_table.php       |   30 +
+ .../0001_01_01_000002_create_jobs_table.php        |   52 +
+ database/seeders/DatabaseSeeder.php                |   21 +
+ phpunit.xml                                        |   36 +
+ public/.htaccess                                   |   21 +
+ public/favicon.ico                                 |    0
+ public/index.php                                   |   16 +
+ public/robots.txt                                  |    2 +
+ routes/console.php                                 |    1 +
+ routes/web.php                                     |    5 +
+ storage/app/.gitignore                             |    4 +
+ storage/app/private/.gitignore                     |    2 +
+ storage/app/public/.gitignore                      |    2 +
+ storage/framework/.gitignore                       |    9 +
+ storage/framework/cache/.gitignore                 |    3 +
+ storage/framework/cache/data/.gitignore            |    2 +
+ storage/framework/sessions/.gitignore              |    2 +
+ storage/framework/testing/.gitignore               |    2 +
+ storage/framework/views/.gitignore                 |    2 +
+ storage/logs/.gitignore                            |    2 +
+ tests/Feature/ExampleTest.php                      |   16 +
+ tests/TestCase.php                                 |   10 +
+ tests/Unit/ExampleTest.php                         |   14 +
+ 51 files changed, 9837 insertions(+)
